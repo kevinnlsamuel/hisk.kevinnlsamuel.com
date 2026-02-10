@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+	<head>
+			<title>Quel est le menu du jour ?</title><meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1.0">
+		<meta name="description" content="">
+		<link rel="stylesheet" href="/style.css">
+		
+		<script type="module">
+			window.addEventListener("beforeprint", (e) => {
+				const scriptEle = Object.assign(
+					document.createElement("script"),
+					{
+						src: '/assets/paged.polyfill.js'
+					}
+				)
+				document.head.appendChild(scriptEle);
+			})
+		</script>
+		
+	</head>
+	<body class="grid">
+		
+<header class="grid gap-4 text-md">
+	<table class="mx-auto w-11/12 font-bold text-center table-fixed">
+		<tr><td colspan="6"><img class="print:h-32 print:w-auto w-1/2 my-2 mx-auto" src="/assets/image/header.jpg">
+</td></tr>
+		<tr class="my-2 text-center font-bold"><td colspan="6">Primary French (2024&ndash;2025)</td></tr>
+		<tr>
+	</table>
+
+</header>
+<hr class="border-black border w-3/5 my-4 mx-auto border-dashed"/>
+
+<main>
+	<header>
+		<h1 class="font-bold text-center text-lg md:text-2xl lg:text-3xl py-px">Quel est le menu du jour ?</h1></header>
+	
+
+<form action="none" class="space-y-4 my-4 w-11/12 md:w-8/12 mx-auto">
+
+	
+
+	<label class="block bg-slate-300 rounded">
+	<h1 class="inline text-3xl px-2">Menu &numero; 1</h1>
+
+	<select name="menu1" data-answer="jeudi" class="text-3xl m-2 rounded" required>
+		<option disabled selected>Choisissez un jour</option>
+		<option>lundi</option>
+		<option>mardi</option>
+		<option>mercredi</option>
+		<option>jeudi</option>
+		<option>vendredi</option>
+		<option>samedi</option>
+		<option>dimanche</option>
+	</select>
+	<img src="./menu/menu-rizomeletteyaourtananas.jpeg" alt="" class="rounded-b">
+	</label>
+
+	
+
+	<label class="block bg-slate-300 rounded">
+	<h1 class="inline text-3xl px-2">Menu &numero; 2</h1>
+
+	<select name="menu2" data-answer="vendredi" class="text-3xl m-2 rounded" required>
+		<option disabled selected>Choisissez un jour</option>
+		<option>lundi</option>
+		<option>mardi</option>
+		<option>mercredi</option>
+		<option>jeudi</option>
+		<option>vendredi</option>
+		<option>samedi</option>
+		<option>dimanche</option>
+	</select>
+	<img src="./menu/menu-poissonpanecarotteglace.jpeg" alt="" class="rounded-b">
+	</label>
+
+	
+
+	<label class="block bg-slate-300 rounded">
+	<h1 class="inline text-3xl px-2">Menu &numero; 3</h1>
+
+	<select name="menu3" data-answer="mardi" class="text-3xl m-2 rounded" required>
+		<option disabled selected>Choisissez un jour</option>
+		<option>lundi</option>
+		<option>mardi</option>
+		<option>mercredi</option>
+		<option>jeudi</option>
+		<option>vendredi</option>
+		<option>samedi</option>
+		<option>dimanche</option>
+	</select>
+	<img src="./menu/menu-carrotepouletgateau.jpeg" alt="" class="rounded-b">
+	</label>
+
+	
+
+	<label class="block bg-slate-300 rounded">
+	<h1 class="inline text-3xl px-2">Menu &numero; 4</h1>
+
+	<select name="menu4" data-answer="lundi" class="text-3xl m-2 rounded" required>
+		<option disabled selected>Choisissez un jour</option>
+		<option>lundi</option>
+		<option>mardi</option>
+		<option>mercredi</option>
+		<option>jeudi</option>
+		<option>vendredi</option>
+		<option>samedi</option>
+		<option>dimanche</option>
+	</select>
+	<img src="./menu/menu-steakpureepomme.jpeg" alt="" class="rounded-b">
+	</label>
+
+<input type="submit" class="block mx-auto text-3xl rounded bg-slate-300 p-2 hover:shadow-black-50 hover:shadow-lg" value="Vérifier">
+</form>
+<a class="text-slate-400 underline text-sm" href="https://designer.microsoft.com/image-creator?scenario=texttoimage" target="_blank">Images générées par IA</a>
+
+
+	<dialog popover="manual" id="corr" class="w-1/4 h-1/4 rounded-lg open:flex flex-col items-center justify-evenly backdrop-blur-md shadow-2xl border-2
+			 shadow-emerald-100 border-emerald-100">
+		<p class="w-min">Correct&nbsp;!</p>
+		<p class="text-xl font-bold
+			 text-emerald-500">
+			<span class="correctResponseCount">0</span> / <span class="qCount">0</span>
+		</p>
+		<button class="bg-slate-300 rounded p-2 w-min">Hurrah !</button>
+	</dialog>
+
+	<dialog popover="manual" id="incorr" class="w-1/4 h-1/4 rounded-lg open:flex flex-col items-center justify-evenly backdrop-blur-md shadow-2xl border-2
+			 shadow-red-400 border-red-400">
+		<p class="w-min">Incorrect&nbsp;!</p>
+		<p class="text-xl font-bold
+			 text-red-400">
+			<span class="correctResponseCount">0</span> / <span class="qCount">0</span>
+		</p>
+		<button class="bg-slate-300 rounded p-2 w-min">Réessayez</button>
+	</dialog>
+
+
+<script type="module">
+	const submitBtn = document.querySelector('input[type="submit"]')
+	const form = document.querySelector('form')
+	form.addEventListener('submit', verify);
+	document.querySelectorAll('dialog > button').forEach(ele => {
+		ele.addEventListener('click', (e) => e.target.parentElement.close())
+	})
+
+	const qCount = 4;
+
+	function verify(e) {
+		e.preventDefault();
+		let correctResponses = qCount;
+		for(let i=0;i<qCount;i++){
+			const ele = form.elements[i];
+			if (ele.value !== ele.dataset.answer) correctResponses--;
+		}
+		showResult(correctResponses);
+	}
+
+	function showResult(correctResponses) {
+		if (qCount !== correctResponses) {
+			document.getElementById('incorr').showModal()
+		} else {
+			document.getElementById('corr').showModal()
+		}
+		document.querySelector('dialog[open] .correctResponseCount').innerText = correctResponses;
+		document.querySelector('dialog[open] .qCount').innerText = qCount;
+	}
+
+</script>
+
+</main>
+<footer>
+</footer>
+
+		
+	</body>
+</html>
